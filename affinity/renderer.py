@@ -33,7 +33,7 @@ def build_layout(
 
     header_text = f"Language: {info['language']} | Lines: {info['lines']} | Size: {info['size_str']} | Encoding: {info['encoding']}"
     
-    table = Table(show_header=False, box=None, padding=(0, 1), collapse_padding=True)
+    table = Table(show_header=False, box=None, padding=(0, 1), collapse_padding=True, expand=True)
     if line_numbers:
         table.add_column("Line", style="dim", justify="right", width=4)
         table.add_column("Code", no_wrap=not wrap)
@@ -52,7 +52,7 @@ def build_layout(
         title=f"File: {title_name} ({header_text})",
         title_align="left",
         border_style="blue",
-        expand=False
+        expand=True
     )
 
 def render_file(
